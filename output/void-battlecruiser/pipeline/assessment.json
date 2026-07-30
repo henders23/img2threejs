@@ -1,0 +1,597 @@
+{
+  "targetName": "Void Battlecruiser",
+  "sourceImage": "ship1_clean.png",
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "capital starship (battlecruiser), top-down orthographic reference",
+      "primaryDomain": "object",
+      "formLanguage": [
+        "hard-surface",
+        "angular",
+        "layered-plating",
+        "bilaterally-symmetric",
+        "greebled"
+      ],
+      "structureKind": [
+        "central-spine-fuselage",
+        "stepped-armor-plateaus",
+        "outboard-pods",
+        "triple-nozzle-cluster",
+        "delta-deck-plates"
+      ],
+      "motionPotential": [
+        "turret-yaw",
+        "engine-glow-pulse",
+        "idle-hover-drift",
+        "explode-to-parts"
+      ],
+      "materialFamilies": [
+        "painted-metal (gunmetal/charcoal)",
+        "lighter-grey-panel-paint",
+        "emissive-orange-windows",
+        "emissive-cyan-engine-glow"
+      ],
+      "notes": "Single top-down view; bow points +X (image right), stern -X. Perfect bilateral symmetry across the longitudinal axis. Side profile and underside are hidden - height must be inferred."
+    },
+    "complexity": {
+      "tier": "complex",
+      "scores": {
+        "silhouetteComplexity": 0.8,
+        "componentCount": 0.85,
+        "hierarchyDepth": 0.7,
+        "repetitionDensity": 0.9,
+        "materialLayerCount": 0.6,
+        "localDetailDensity": 0.95,
+        "occlusionRisk": 0.5,
+        "actionReadinessNeed": 0.6
+      },
+      "estimatedCounts": {
+        "macroComponents": 6,
+        "mesoComponents": 22,
+        "microFeatureGroups": 9,
+        "materialLayers": 5,
+        "repetitionSystems": 4
+      },
+      "reasoning": [
+        "Silhouette is a long chisel-bow hull with stepped outboard pods and a 3-nozzle stern cluster - many convex/concave alternations.",
+        "Macro parts: core hull slab, bow wedge, dorsal spine, 2x delta deck plates, stern engine block; meso: nozzles x3, outboard module pods x4+, turret stations x6, side nacelle boxes, antenna masts.",
+        "Micro greeble density is extreme (panel seams, vents, lit window strips, portholes) - must be carried by repetition systems and generated canvas textures, not one-off meshes.",
+        "Top-down single view hides height/underside: moderate occlusion risk, inference must be declared."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "complex",
+      "minimumComponentLevels": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "needsRepetitionSystems": true,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "Observed structure has >=6 macro parts, >=20 meso parts, dense repetition (turrets, spine segments, window strips, greeble pods) -> complex depth with repetition systems, material local overrides, multi-view review, and an action-ready hierarchy (turrets yaw, engines glow, explode gate)."
+    },
+    "unknownsToResolveBeforeImplementation": [
+      "Hull height / side profile hidden by top-down view: assume total height ~= 0.13 of hull length, stacked deck plateaus tapering to bow; state as inference.",
+      "Underside detail hidden: mirror the top plating language at reduced greeble density; state as inference.",
+      "Whether the 3 stern nozzles are coplanar: assume yes (center nozzle on axis, two outboard slightly lower), inferred from symmetric glow shapes.",
+      "Exact emissive orange saturation after ACES tone mapping - verify against reference in the material pass."
+    ],
+    "detailInventory": {
+      "scanMethod": "grid-3x3",
+      "targetMinDetails": 10,
+      "note": "Filled from zone-by-zone inspection of stern/mid/bow crops.",
+      "details": [
+        {
+          "id": "panel-seam-grid",
+          "kind": "seam",
+          "region": {
+            "x": 0.05,
+            "y": 0.15,
+            "width": 0.9,
+            "height": 0.7,
+            "units": "normalized"
+          },
+          "description": "Recessed dark panel lines subdividing every armor plate into rectangular/trapezoidal sub-panels; soft dark AO seams, not deep grooves.",
+          "scale": "meso",
+          "affects": "geometry+ao",
+          "mapsTo": {
+            "type": "material.localOverrides",
+            "ref": "mat-hull-dark.panelSeams"
+          },
+          "evidenceRef": "ship1_clean.png",
+          "confidence": 0.95
+        },
+        {
+          "id": "emissive-window-strips",
+          "kind": "linework",
+          "region": {
+            "x": 0.1,
+            "y": 0.25,
+            "width": 0.8,
+            "height": 0.5,
+            "units": "normalized"
+          },
+          "description": "Short horizontal orange emissive strips (lit window rows / light slots) scattered along spine modules, deck plates and pods; painted-line technique with emissive term.",
+          "scale": "micro",
+          "affects": "emissive",
+          "mapsTo": {
+            "type": "material.localOverrides",
+            "ref": "mat-hull-dark.windowStrips"
+          },
+          "evidenceRef": "ship1_clean.png",
+          "confidence": 0.95
+        },
+        {
+          "id": "engine-glow-cones",
+          "kind": "gloss",
+          "region": {
+            "x": 0.0,
+            "y": 0.33,
+            "width": 0.12,
+            "height": 0.34,
+            "units": "normalized"
+          },
+          "description": "Three cyan-to-white engine exhaust glows at the stern nozzles; bright white core, cyan falloff cone pointing -X.",
+          "scale": "macro",
+          "affects": "emissive",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "engine-nozzle-center.glowCone"
+          },
+          "evidenceRef": "ship1_clean.png",
+          "confidence": 0.98
+        },
+        {
+          "id": "nozzle-ring-ribs",
+          "kind": "seam",
+          "region": {
+            "x": 0.02,
+            "y": 0.36,
+            "width": 0.14,
+            "height": 0.28,
+            "units": "normalized"
+          },
+          "description": "Concentric rib rings / segmented collars on the three cylindrical nozzle housings.",
+          "scale": "meso",
+          "affects": "geometry",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "engine-nozzle-center.collarRibs"
+          },
+          "evidenceRef": "ship1_clean.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "bow-plate-chamfers",
+          "kind": "bevel",
+          "region": {
+            "x": 0.68,
+            "y": 0.3,
+            "width": 0.3,
+            "height": 0.4,
+            "units": "normalized"
+          },
+          "description": "Bow armor steps down in chamfered plateaus toward the chisel tip; crisp bright lines along the chamfer edges under top light - must be real geometry chamfers.",
+          "scale": "macro",
+          "affects": "geometry",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "bow-wedge.edgeTreatment"
+          },
+          "evidenceRef": "ship1_clean.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "delta-plate-inset-panels",
+          "kind": "seam",
+          "region": {
+            "x": 0.36,
+            "y": 0.12,
+            "width": 0.3,
+            "height": 0.3,
+            "units": "normalized"
+          },
+          "description": "Large triangular/trapezoid deck plates fore of midship carry inset trapezoidal panels outlined by ridge+groove borders.",
+          "scale": "meso",
+          "affects": "geometry+ao",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "delta-plate-port.insetPanels"
+          },
+          "evidenceRef": "ship1_clean.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "turret-stations",
+          "kind": "fastener",
+          "region": {
+            "x": 0.6,
+            "y": 0.24,
+            "width": 0.2,
+            "height": 0.5,
+            "units": "normalized"
+          },
+          "description": "Repeated twin-barrel turret assemblies at symmetric stations (bow-third dorsal pair, stern outboard pair); instanced system, never one-off.",
+          "scale": "meso",
+          "affects": "geometry",
+          "mapsTo": {
+            "type": "repetitionSystems",
+            "ref": "rep-turret-stations"
+          },
+          "evidenceRef": "ship1_clean.png",
+          "confidence": 0.85
+        },
+        {
+          "id": "module-pod-greeble",
+          "kind": "seam",
+          "region": {
+            "x": 0.12,
+            "y": 0.05,
+            "width": 0.25,
+            "height": 0.25,
+            "units": "normalized"
+          },
+          "description": "Outboard rectangular module pods built of stacked boxes, vents and clamps - layered greeble blocks with their own panel seams and lit slots.",
+          "scale": "meso",
+          "affects": "geometry",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "pod-aft-port.greebleBlocks"
+          },
+          "evidenceRef": "ship1_clean.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "spine-segment-blocks",
+          "kind": "fastener",
+          "region": {
+            "x": 0.25,
+            "y": 0.42,
+            "width": 0.5,
+            "height": 0.16,
+            "units": "normalized"
+          },
+          "description": "Raised dorsal spine is segmented into repeated rectangular blocks with orange-lit slots between segments; linear repetition along +X.",
+          "scale": "meso",
+          "affects": "geometry",
+          "mapsTo": {
+            "type": "repetitionSystems",
+            "ref": "rep-spine-segments"
+          },
+          "evidenceRef": "ship1_clean.png",
+          "confidence": 0.9
+        },
+        {
+          "id": "edge-wear-highlight",
+          "kind": "scratch",
+          "region": {
+            "x": 0.05,
+            "y": 0.15,
+            "width": 0.9,
+            "height": 0.7,
+            "units": "normalized"
+          },
+          "description": "Lighter grey edge wear along plate borders and chamfer crowns - slightly raised albedo value and lowered roughness on exposed edges.",
+          "scale": "micro",
+          "affects": "albedo+roughness",
+          "mapsTo": {
+            "type": "material.localOverrides",
+            "ref": "mat-hull-dark.edgeWear"
+          },
+          "evidenceRef": "ship1_clean.png",
+          "confidence": 0.8
+        },
+        {
+          "id": "antenna-masts",
+          "kind": "linework",
+          "region": {
+            "x": 0.33,
+            "y": 0.24,
+            "width": 0.1,
+            "height": 0.1,
+            "units": "normalized"
+          },
+          "description": "Thin antenna masts / sensor booms projecting forward near the dorsal apex and off the bow deck; needs attachment contract to parent deck.",
+          "scale": "micro",
+          "affects": "geometry",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "antenna-dorsal.mast"
+          },
+          "evidenceRef": "ship1_clean.png",
+          "confidence": 0.75
+        },
+        {
+          "id": "vent-grilles",
+          "kind": "linework",
+          "region": {
+            "x": 0.15,
+            "y": 0.3,
+            "width": 0.6,
+            "height": 0.4,
+            "units": "normalized"
+          },
+          "description": "Dark slotted grilles (parallel short slats) recessed into mid-hull plates and pod faces; engraved-groove rows.",
+          "scale": "micro",
+          "affects": "geometry+ao",
+          "mapsTo": {
+            "type": "material.localOverrides",
+            "ref": "mat-hull-dark.ventGrilles"
+          },
+          "evidenceRef": "ship1_clean.png",
+          "confidence": 0.85
+        },
+        {
+          "id": "porthole-dots",
+          "kind": "fastener",
+          "region": {
+            "x": 0.1,
+            "y": 0.2,
+            "width": 0.8,
+            "height": 0.6,
+            "units": "normalized"
+          },
+          "description": "Small round orange porthole lights dotted across plating (instanced emissive dots, radial falloff).",
+          "scale": "micro",
+          "affects": "emissive",
+          "mapsTo": {
+            "type": "material.localOverrides",
+            "ref": "mat-hull-dark.portholeDots"
+          },
+          "evidenceRef": "ship1_clean.png",
+          "confidence": 0.85
+        },
+        {
+          "id": "nacelle-axial-ribs",
+          "kind": "seam",
+          "region": {
+            "x": 0.05,
+            "y": 0.08,
+            "width": 0.3,
+            "height": 0.2,
+            "units": "normalized"
+          },
+          "description": "Side engine nacelle boxes carry axial ribs/intake fins along their length.",
+          "scale": "meso",
+          "affects": "geometry",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "nacelle-port.axialRibs"
+          },
+          "evidenceRef": "ship1_clean.png",
+          "confidence": 0.8
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0.0,
+      "proportions": {
+        "headUnit": 0.0,
+        "torso": 0.0,
+        "legs": 0.0,
+        "shoulderWidth": 0.0,
+        "hipWidth": 0.0
+      },
+      "pose": {
+        "type": "unassessed",
+        "jointAngles": {}
+      },
+      "faceLandmarks": {
+        "eyeLine": 0.0,
+        "eyeSpacing": 0.0,
+        "noseBase": 0.0,
+        "mouthLine": 0.0,
+        "hairline": 0.0
+      },
+      "features": [],
+      "confidence": 0.0,
+      "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+    },
+    "sourceImage": "ship1_clean.png"
+  },
+  "qualityContract": {
+    "qualityBar": "complex",
+    "definitionOfDone": [
+      "The rendered model matches the reference silhouette, primary proportions, visible component hierarchy, material response, and most recognizable local features for the selected fidelity tier."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 3,
+      "mesoComponents": 8,
+      "microFeatureGroups": 5,
+      "materialLayers": 3,
+      "repetitionSystems": 1,
+      "reviewViewpoints": 4
+    },
+    "featureGroups": [
+      {
+        "id": "overall-silhouette",
+        "name": "Overall silhouette and proportions",
+        "required": true,
+        "qualityCriteria": [
+          "Bounding shape, dominant curves, negative spaces, and scale relationships are explicitly described."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model reads as a generic placeholder instead of the reference object",
+          "major proportions are guessed without evidence"
+        ]
+      },
+      {
+        "id": "primary-structure",
+        "name": "Primary structure and hierarchy",
+        "required": true,
+        "qualityCriteria": [
+          "Major parts, joints, seams, contact points, and parent-child relationships are named before code generation."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "large visible parts are merged into one mesh",
+          "component hierarchy is too shallow for the observed complexity"
+        ]
+      },
+      {
+        "id": "attachment-joint-correctness",
+        "name": "Attachment and joint correctness",
+        "required": true,
+        "qualityCriteria": [
+          "Every visible child appendage, branch, limb, handle, connector, tube, cable, horn, wing, leg, or hinged part has an attachment contract with parent socket, localStart/localEnd, contact type, embed/overlap, and gap tolerance."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "child part root floats away from the parent",
+          "branch/limb/tube is centered in space instead of pivoting from its root",
+          "parent-child transform mixes world and local coordinates"
+        ]
+      },
+      {
+        "id": "surface-material-response",
+        "name": "Surface material response",
+        "required": true,
+        "qualityCriteria": [
+          "Albedo zones, roughness, normal/bump/displacement intent, cavity dirt, edge wear, and local overrides are specified where visible.",
+          "Important materials define independent albedo, roughness, height/normal, and AO responses instead of reusing one texture for unrelated PBR channels.",
+          "Surface response is decomposed into macro, meso, and micro frequency bands with scale and amplitude tied to object scale."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "surface looks like flat plastic",
+          "local material variation is missing or not tied to image evidence"
+        ]
+      },
+      {
+        "id": "reference-lookdev",
+        "name": "Reference color, material, and lighting response",
+        "required": true,
+        "qualityCriteria": [
+          "Material-pass names the reference-derived albedo palette, roughness variation, tactile normal/bump/displacement response, and local masks.",
+          "When a source image is available, run reference PBR extraction and require confidence >= 0.7 before treating maps as implementation-ready.",
+          "Lighting-pass names key/fill/rim or environment light, exposure, tone mapping, background, and contact shadow behavior.",
+          "Neutral, grazing-angle, and reference-matched renders prove that surface relief survives relighting and is not painted into albedo."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model has acceptable shape but reads as flat shaded or plastic",
+          "colors are a generic average instead of reference-observed local color zones",
+          "lighting is evenly ambient and cannot reproduce the source value range"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md)."
+    ]
+  },
+  "authoringInstruction": "Fill observed object class, complexity reasoning, featureGroups, visualDeltaChecks, and unknowns before generating or implementing ObjectSculptSpec.",
+  "localSpecSearch": {
+    "collection": "core_3d",
+    "query": "Void Battlecruiser capital ship hull plating panel lines engine nozzle exhaust emissive glow turret barrel greeble instancing painted metal roughness gunmetal PBR",
+    "index": {
+      "status": "rebuilt",
+      "reason": "missing",
+      "fingerprint": "6857e5ab528b42ac12f4f411f862610a0bffce8e47aee3610a7603c318072fe8"
+    },
+    "matches": [
+      {
+        "record_id": "core.description-pbr-vocabulary-caption-calibration",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.description_conventions[7]",
+        "score": 8.148071679543,
+        "snippets": [
+          "Embedding a technical material-attribute block (Albedo, Metalness, Roughness, Normals) with measured reflectance ranges directly into the structured description, not just prose. Nh\u00fang m\u1ed9t kh\u1ed1i thu\u1ed9c t\u00ednh v\u1eadt li\u1ec7u k\u1ef9 thu\u1eadt (Albedo, Metalness, ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.description_conventions[7]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      },
+      {
+        "record_id": "core.pbr-color-space-srgb-vs-linearnocolorspace",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.material_pbr[11]",
+        "score": 7.286490505441,
+        "snippets": [
+          "... v\u00e0 c\u00e1c b\u1ea3n \u0111\u1ed3 d\u1eef li\u1ec7u to\u00e1n h\u1ecdc (ph\u1ea3i gi\u1eef tuy\u1ebfn t\u00ednh/kh\u00f4ng hi\u1ec7u ch\u1ec9nh). Recognition cues: Base color/albedo and emissive textures are the only ones that should look like natural photographic color; Normal, roughness, metalness, and ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.material_pbr[11]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      },
+      {
+        "record_id": "core.pbr-hand-painted-vs-pbr-texture",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.material_pbr[12]",
+        "score": 7.017646984687,
+        "snippets": [
+          "... baked directly into color (static, stylized) from textures that respond dynamically to scene lighting via separate PBR channels. Ph\u00e2n bi\u1ec7t k\u1ebft c\u1ea5u c\u00f3 \u00e1nh s\u00e1ng \u0111\u01b0\u1ee3c n\u01b0\u1edbng tr\u1ef1c ti\u1ebfp v\u00e0o m\u00e0u (t\u0129nh, c\u00e1ch \u0111i\u1ec7u) v\u1edbi k\u1ebft c\u1ea5u ph\u1ea3n h\u1ed3i \u0111\u1ed9ng ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.material_pbr[12]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      }
+    ]
+  }
+}

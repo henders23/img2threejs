@@ -1,0 +1,438 @@
+{
+  "model": "void-battlecruiser",
+  "parts": [
+    {
+      "name": "hull-core",
+      "kind": "part",
+      "module": "hull-core",
+      "triangles": 92
+    },
+    {
+      "name": "hull-shelf-deck",
+      "kind": "part",
+      "module": "hull-core",
+      "triangles": 60
+    },
+    {
+      "name": "hull-core-keel",
+      "kind": "part",
+      "module": "hull-core",
+      "triangles": 92
+    },
+    {
+      "name": "spine-dorsal",
+      "kind": "part",
+      "module": "spine-dorsal",
+      "triangles": 12
+    },
+    {
+      "name": "spine-segments",
+      "kind": "part",
+      "module": "spine-dorsal",
+      "triangles": 12
+    },
+    {
+      "name": "spine-lit-slots",
+      "kind": "part",
+      "module": "spine-dorsal",
+      "triangles": 12
+    },
+    {
+      "name": "delta-plate-port",
+      "kind": "part",
+      "module": "delta-plate-port",
+      "triangles": 20
+    },
+    {
+      "name": "delta-inset-port",
+      "kind": "part",
+      "module": "delta-plate-port",
+      "triangles": 20
+    },
+    {
+      "name": "antenna-port",
+      "kind": "part",
+      "module": "antenna-port",
+      "triangles": 32
+    },
+    {
+      "name": "antenna-port-tip",
+      "kind": "part",
+      "module": "antenna-port",
+      "triangles": 112
+    },
+    {
+      "name": "delta-greeble-port",
+      "kind": "part",
+      "module": "delta-plate-port",
+      "triangles": 12
+    },
+    {
+      "name": "delta-plate-starboard",
+      "kind": "part",
+      "module": "delta-plate-starboard",
+      "triangles": 20
+    },
+    {
+      "name": "delta-inset-starboard",
+      "kind": "part",
+      "module": "delta-plate-starboard",
+      "triangles": 20
+    },
+    {
+      "name": "antenna-starboard",
+      "kind": "part",
+      "module": "antenna-starboard",
+      "triangles": 32
+    },
+    {
+      "name": "antenna-starboard-tip",
+      "kind": "part",
+      "module": "antenna-starboard",
+      "triangles": 112
+    },
+    {
+      "name": "delta-greeble-starboard",
+      "kind": "part",
+      "module": "delta-plate-starboard",
+      "triangles": 12
+    },
+    {
+      "name": "stern-block",
+      "kind": "part",
+      "module": "stern-block",
+      "triangles": 12
+    },
+    {
+      "name": "stern-collar-port",
+      "kind": "part",
+      "module": "stern-block",
+      "triangles": 12
+    },
+    {
+      "name": "stern-collar-starboard",
+      "kind": "part",
+      "module": "stern-block",
+      "triangles": 12
+    },
+    {
+      "name": "engine-nozzle-center",
+      "kind": "part",
+      "module": "engine-nozzle-center",
+      "triangles": 96
+    },
+    {
+      "name": "engine-nozzle-center-rim",
+      "kind": "part",
+      "module": "engine-nozzle-center",
+      "triangles": 384
+    },
+    {
+      "name": "engine-nozzle-center-bore",
+      "kind": "part",
+      "module": "engine-nozzle-center",
+      "triangles": 20
+    },
+    {
+      "name": "engine-nozzle-center-ribs",
+      "kind": "part",
+      "module": "engine-nozzle-center",
+      "triangles": 384
+    },
+    {
+      "name": "engine-nozzle-center-glow-cone",
+      "kind": "part",
+      "module": "engine-nozzle-center",
+      "triangles": 520
+    },
+    {
+      "name": "engine-nozzle-center-glow-core",
+      "kind": "part",
+      "module": "engine-nozzle-center",
+      "triangles": 20
+    },
+    {
+      "name": "engine-nozzle-port",
+      "kind": "part",
+      "module": "engine-nozzle-port",
+      "triangles": 96
+    },
+    {
+      "name": "engine-nozzle-port-rim",
+      "kind": "part",
+      "module": "engine-nozzle-port",
+      "triangles": 384
+    },
+    {
+      "name": "engine-nozzle-port-bore",
+      "kind": "part",
+      "module": "engine-nozzle-port",
+      "triangles": 20
+    },
+    {
+      "name": "engine-nozzle-port-ribs",
+      "kind": "part",
+      "module": "engine-nozzle-port",
+      "triangles": 384
+    },
+    {
+      "name": "engine-nozzle-port-glow-cone",
+      "kind": "part",
+      "module": "engine-nozzle-port",
+      "triangles": 520
+    },
+    {
+      "name": "engine-nozzle-port-glow-core",
+      "kind": "part",
+      "module": "engine-nozzle-port",
+      "triangles": 20
+    },
+    {
+      "name": "engine-nozzle-starboard",
+      "kind": "part",
+      "module": "engine-nozzle-starboard",
+      "triangles": 96
+    },
+    {
+      "name": "engine-nozzle-starboard-rim",
+      "kind": "part",
+      "module": "engine-nozzle-starboard",
+      "triangles": 384
+    },
+    {
+      "name": "engine-nozzle-starboard-bore",
+      "kind": "part",
+      "module": "engine-nozzle-starboard",
+      "triangles": 20
+    },
+    {
+      "name": "engine-nozzle-starboard-ribs",
+      "kind": "part",
+      "module": "engine-nozzle-starboard",
+      "triangles": 384
+    },
+    {
+      "name": "engine-nozzle-starboard-glow-cone",
+      "kind": "part",
+      "module": "engine-nozzle-starboard",
+      "triangles": 520
+    },
+    {
+      "name": "engine-nozzle-starboard-glow-core",
+      "kind": "part",
+      "module": "engine-nozzle-starboard",
+      "triangles": 20
+    },
+    {
+      "name": "nacelle-port",
+      "kind": "part",
+      "module": "nacelle-port",
+      "triangles": 12
+    },
+    {
+      "name": "nacelle-port-fins",
+      "kind": "part",
+      "module": "nacelle-port",
+      "triangles": 12
+    },
+    {
+      "name": "nacelle-starboard",
+      "kind": "part",
+      "module": "nacelle-starboard",
+      "triangles": 12
+    },
+    {
+      "name": "nacelle-starboard-fins",
+      "kind": "part",
+      "module": "nacelle-starboard",
+      "triangles": 12
+    },
+    {
+      "name": "pod-aft-port",
+      "kind": "part",
+      "module": "pod-aft-port",
+      "triangles": 12
+    },
+    {
+      "name": "pod-aft-port-greeble",
+      "kind": "part",
+      "module": "pod-aft-port",
+      "triangles": 12
+    },
+    {
+      "name": "pod-aft-port-lit-slots",
+      "kind": "part",
+      "module": "pod-aft-port",
+      "triangles": 12
+    },
+    {
+      "name": "turret-aft-port-base",
+      "kind": "part",
+      "module": "turret-aft-port",
+      "triangles": 80
+    },
+    {
+      "name": "turret-aft-port",
+      "kind": "part",
+      "module": "turret-aft-port",
+      "triangles": 12
+    },
+    {
+      "name": "turret-aft-port-barrels",
+      "kind": "part",
+      "module": "turret-aft-port",
+      "triangles": 40
+    },
+    {
+      "name": "pod-aft-starboard",
+      "kind": "part",
+      "module": "pod-aft-starboard",
+      "triangles": 12
+    },
+    {
+      "name": "pod-aft-starboard-greeble",
+      "kind": "part",
+      "module": "pod-aft-starboard",
+      "triangles": 12
+    },
+    {
+      "name": "pod-aft-starboard-lit-slots",
+      "kind": "part",
+      "module": "pod-aft-starboard",
+      "triangles": 12
+    },
+    {
+      "name": "turret-aft-starboard-base",
+      "kind": "part",
+      "module": "turret-aft-starboard",
+      "triangles": 80
+    },
+    {
+      "name": "turret-aft-starboard",
+      "kind": "part",
+      "module": "turret-aft-starboard",
+      "triangles": 12
+    },
+    {
+      "name": "turret-aft-starboard-barrels",
+      "kind": "part",
+      "module": "turret-aft-starboard",
+      "triangles": 40
+    },
+    {
+      "name": "pod-fore-port",
+      "kind": "part",
+      "module": "pod-fore-port",
+      "triangles": 12
+    },
+    {
+      "name": "pod-fore-port-greeble",
+      "kind": "part",
+      "module": "pod-fore-port",
+      "triangles": 12
+    },
+    {
+      "name": "turret-fore-port-base",
+      "kind": "part",
+      "module": "turret-fore-port",
+      "triangles": 80
+    },
+    {
+      "name": "turret-fore-port",
+      "kind": "part",
+      "module": "turret-fore-port",
+      "triangles": 12
+    },
+    {
+      "name": "turret-fore-port-barrels",
+      "kind": "part",
+      "module": "turret-fore-port",
+      "triangles": 40
+    },
+    {
+      "name": "pod-fore-starboard",
+      "kind": "part",
+      "module": "pod-fore-starboard",
+      "triangles": 12
+    },
+    {
+      "name": "pod-fore-starboard-greeble",
+      "kind": "part",
+      "module": "pod-fore-starboard",
+      "triangles": 12
+    },
+    {
+      "name": "turret-fore-starboard-base",
+      "kind": "part",
+      "module": "turret-fore-starboard",
+      "triangles": 80
+    },
+    {
+      "name": "turret-fore-starboard",
+      "kind": "part",
+      "module": "turret-fore-starboard",
+      "triangles": 12
+    },
+    {
+      "name": "turret-fore-starboard-barrels",
+      "kind": "part",
+      "module": "turret-fore-starboard",
+      "triangles": 40
+    },
+    {
+      "name": "greeble-field-dorsal",
+      "kind": "part",
+      "module": "greeble-field-dorsal",
+      "triangles": 12
+    },
+    {
+      "name": "bow-wedge",
+      "kind": "part",
+      "module": "bow-wedge",
+      "triangles": 52
+    },
+    {
+      "name": "bow-step-2",
+      "kind": "part",
+      "module": "bow-wedge",
+      "triangles": 44
+    },
+    {
+      "name": "bow-step-3",
+      "kind": "part",
+      "module": "bow-wedge",
+      "triangles": 28
+    },
+    {
+      "name": "bow-flank-port",
+      "kind": "part",
+      "module": "bow-flank-port",
+      "triangles": 12
+    },
+    {
+      "name": "bow-flank-port-rod",
+      "kind": "part",
+      "module": "bow-flank-port",
+      "triangles": 32
+    },
+    {
+      "name": "bow-flank-starboard",
+      "kind": "part",
+      "module": "bow-flank-starboard",
+      "triangles": 12
+    },
+    {
+      "name": "bow-flank-starboard-rod",
+      "kind": "part",
+      "module": "bow-flank-starboard",
+      "triangles": 32
+    }
+  ],
+  "unnamedMeshes": 0,
+  "renderStats": {
+    "drawCalls": 83,
+    "triangles": 12820,
+    "geometries": 72,
+    "textures": 7
+  }
+}
